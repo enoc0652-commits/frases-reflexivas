@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frase del Día</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f5f2ec;
+      font-family: 'Georgia', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      color: #2a2a2a;
+    }
+
+    .container {
+      max-width: 700px;
+      padding: 40px;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      font-weight: 500;
+      color: #444;
+    }
+
+    .frase {
+      font-size: 1.8rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Frase Reflexiva del Día</h1>
+    <p class="frase" id="frase"></p>
+  </div>
+
+  <script>
+    const frases = [
+      "A veces avanzar no es correr, sino aprender a seguir de pie.",
+      "La calma también es una forma de fuerza.",
+      "No todo lo que pesa merece ser cargado.",
+      "Hay días en que el alma solo pide respirar y seguir.",
+      "La claridad llega cuando dejamos de pelear con nosotros mismos.",
+      "Lo que es auténtico nunca se pierde, solo se revela con el tiempo.",
+      "Hasta las raíces invisibles sostienen los árboles más grandes.",
+      "Tu ritmo también es sagrado. No tienes que ir más rápido, solo más consciente.",
+      "La paciencia es la mano que abre caminos sin romperlos.",
+      "Lo que hoy parece silencio, mañana puede ser respuesta."
+    ];
+
+    // Calcula un índice según la fecha (una frase distinta cada día)
+    const hoy = new Date();
+    const indice = (hoy.getFullYear() * hoy.getMonth() * hoy.getDate()) % frases.length;
+
+    document.getElementById('frase').textContent = frases[indice];
+  </script>
+</body>
+</html>
